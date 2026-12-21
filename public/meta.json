@@ -1,0 +1,709 @@
+{
+  "metaVersion": "SEA Meta Season 14+",
+  "region": "SEA",
+  "updatedNote": "อัปเดตตัวแก้ทางตามเมต้าโซนเอเชียตะวันออกเฉียงใต้ (SEA)",
+  "heroes": [
+    {
+      "key": "dva",
+      "name": "D.Va",
+      "role": "Tank",
+      "aliases": ["ดีว่า", "d.va", "dva"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/ca114f72193e4d58a85c087e9409242f1a31e808cf4058678b8cbf767c2a9a0a.png",
+      "counteredBy": [
+        { "key": "zarya", "score": 3, "reason": "ลำแสงเลเซอร์ของ Zarya ทะลุ Defense Matrix ของ D.Va ได้ 100% และเก็บพลังงานได้ไวมาก" },
+        { "key": "symmetra", "score": 3, "reason": "บีมหลักทะลุ Matrix พร้อมชาร์จเลเวลความแรงจากโล่หรือตัวหุ่น D.Va ได้อย่างรวดเร็ว" },
+        { "key": "mei", "score": 2, "reason": "สโลว์ทะลุ Matrix และใช้กำแพงน้ำแข็งขังจังหวะ D.Va พุ่งหนี" },
+        { "key": "brigitte", "score": 2, "reason": "ช่วยกันเพื่อนแนวหลังและใช้ Whip Shot ขัดจังหวะการพุ่ง Dive ของ D.Va" }
+      ]
+    },
+    {
+      "key": "doomfist",
+      "name": "Doomfist",
+      "role": "Tank",
+      "aliases": ["ดูมฟิสต์", "ดูม", "doom"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/13750471c693c1a360eb19d5ace229c8599a729cd961d72ebee0e157657b7d18.png",
+      "counteredBy": [
+        { "key": "sombra", "score": 3, "reason": "Hack ตัดจังหวะ Power Block และสกิลหนีของ Doomfist ทำให้ถูกรุมเก็บทันที" },
+        { "key": "orisa", "score": 3, "reason": "Fortify กันหมัดกระเด็น และ Javelin Spin/Throw หยุดการชาร์จหมัดได้ตลอดไฟต์" },
+        { "key": "cassidy", "score": 2, "reason": "Flashbang (Hinder) ล็อกสกิลเคลื่อนที่ของ Doomfist ไม่ให้พุ่งหนีได้" },
+        { "key": "ana", "score": 2, "reason": "Sleep Dart ยิงสวนตอน Doomfist ตั้ง Power Block ได้ง่ายมาก" }
+      ]
+    },
+    {
+      "key": "hazard",
+      "name": "Hazard",
+      "role": "Tank",
+      "aliases": ["ฮาซาร์ด", "hazard"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/a07f8d220f24b7c27c69e74a5d6202863665d1aa50a0c4b68914ee2799640e8b.png",
+      "counteredBy": [
+        { "key": "ana", "score": 3, "reason": "Biotic Grenade ตัดการฮีลตอน Hazard ใช้ Spike Guard และ Sleep Dart หยุดตอนกระโดดเข้า" },
+        { "key": "mauga", "score": 2, "reason": "ยิงกดดันด้วยปืนคู่และใช้ Overrun ชนแลกได้เปรียบในระยะประชิด" },
+        { "key": "orisa", "score": 2, "reason": "Javelin ขัดจังหวะ Spike Guard และ Fortify กันแรงกระแทกจากการพุ่งเข้าใส่" },
+        { "key": "pharah", "score": 2, "reason": "โจมตีจากบนอากาศข้ามกำแพง Jagged Wall ของ Hazard ได้อย่างอิสระ" }
+      ]
+    },
+    {
+      "key": "junker-queen",
+      "name": "Junker Queen",
+      "role": "Tank",
+      "aliases": ["จังเกอร์ควีน", "jq", "ควีน"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/cef2406b2244b80506f83b8fb9ebaf214f41fa8795cbeef84026cd8018561d04.png",
+      "counteredBy": [
+        { "key": "kiriko", "score": 3, "reason": "Protection Suzu ล้างสถานะเลือดไหล (Wound) และอัลติ Rampage ของ Junker Queen ได้ทั้งทีม" },
+        { "key": "ana", "score": 3, "reason": "Anti-Heal ตัดการดูดเลือดจากสกิลฟันและอัลติ ทำให้ Queen ยืนชนไม่ได้" },
+        { "key": "zarya", "score": 2, "reason": "บาเรียช่วยล้างเลือดไหลให้ตัวเองและเพื่อนที่โดนมีดหรือขวาน" },
+        { "key": "ashe", "score": 2, "reason": "ยิงตอดจากระยะไกลและใช้ Coach Gun ผลักออกเมื่อ Queen วิ่งเข้ามาใกล้" }
+      ]
+    },
+    {
+      "key": "mauga",
+      "name": "Mauga",
+      "role": "Tank",
+      "aliases": ["มาวก้า", "เมาวก้า", "mauga"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/9ee3f5a62893091d575ec0a0d66df878597086374202c6fc086d6d2268f19c97.png",
+      "counteredBy": [
+        { "key": "ana", "score": 3, "reason": "Biotic Grenade ตัดการดูดเลือด Cardiac Overdrive ของ Mauga จนละลายในพริบตา" },
+        { "key": "dva", "score": 3, "reason": "Defense Matrix ดูดกระสุนทั้งสองกระบอกของ Mauga ช่วยให้เพื่อนและตัวเองไม่โดนดูดเลือด" },
+        { "key": "sigma", "score": 2, "reason": "Kinetic Grasp ดูดกระสุนมาเป็นเกราะ และสลับโล่กับหินทุ่มตัดจังหวะ Cardiac Overdrive" },
+        { "key": "zenyatta", "score": 2, "reason": "Discord Orb ทำให้ตัวใหญ่ที่ไม่มีโล่อย่าง Mauga รับดาเมจแรงขึ้นมหาศาล" }
+      ]
+    },
+    {
+      "key": "orisa",
+      "name": "Orisa",
+      "role": "Tank",
+      "aliases": ["โอริซ่า", "ม้า", "orisa"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/71e96294617e81051871636283400720079a66b305626269a0c8882022186e54.png",
+      "counteredBy": [
+        { "key": "zarya", "score": 3, "reason": "บีมทะลุ Javelin Spin และใช้ปืนใหญ่เจาะผ่านตอน Orisa ไม่มี Fortify ได้ดี" },
+        { "key": "symmetra", "score": 2, "reason": "ชาร์จเลเซอร์กับตัว Orisa และป้อมคอยป่วนหลังแนวรับ" },
+        { "key": "zenyatta", "score": 2, "reason": "Discord Orb กดดันให้ Orisa ต้องรีบถอยแม้เปิด Fortify อยู่" },
+        { "key": "echo", "score": 2, "reason": "บินอ้อมแนวป้องกันและใช้ Focusing Beam ปิดงานตอนเลือดต่ำกว่าครึ่ง" }
+      ]
+    },
+    {
+      "key": "ramattra",
+      "name": "Ramattra",
+      "role": "Tank",
+      "aliases": ["รามัททรา", "รามัตรา", "ram"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/3e0367155e1940a24da076c6f1f065aacede8842202d714a2232c191a6539249.png",
+      "counteredBy": [
+        { "key": "bastion", "score": 3, "reason": "โหมด Assault ป้อมปืนละลายเกราะและบล็อกของร่าง Nemesis ได้อย่างรวดเร็ว" },
+        { "key": "ana", "score": 2, "reason": "Sleep Dart หยุดจังหวะแปลงร่าง Nemesis หรืออัลติ Annihilation ได้ชะงัด" },
+        { "key": "zenyatta", "score": 2, "reason": "Discord Orb ทำให้ร่าง Nemesis โดนดาเมจหนักและบีบให้ต้องตั้งการ์ดตลอด" },
+        { "key": "pharah", "score": 2, "reason": "รักษาระยะบนอากาศพ้นระยะหมัด Nemesis และยิงกดดันจากมุมสูง" }
+      ]
+    },
+    {
+      "key": "reinhardt",
+      "name": "Reinhardt",
+      "role": "Tank",
+      "aliases": ["ไรน์ฮาร์ด", "ไรน์", "rein"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/490d2f79f8547d6e364306af60c8184fb8024b8e55809e4cc501126109981a65.png",
+      "counteredBy": [
+        { "key": "bastion", "score": 3, "reason": "ยิงทำลายโล่ 1,600 HP ของ Reinhardt แตกภายในไม่กี่วินาที" },
+        { "key": "pharah", "score": 3, "reason": "บินยิงข้ามหัวโล่ทำให้ Reinhardt ทำอะไรไม่ได้และต้องหันโล่หนี" },
+        { "key": "ramattra", "score": 2, "reason": "หมัดร่าง Nemesis ต่อยทะลุโล่ของ Reinhardt ได้โดยตรง" },
+        { "key": "ana", "score": 2, "reason": "ปาขวดข้ามหัวหรือพื้นข้างโล่และยิง Sleep ตัดจังหวะ Charge" }
+      ]
+    },
+    {
+      "key": "roadhog",
+      "name": "Roadhog",
+      "role": "Tank",
+      "aliases": ["โรดฮ็อก", "หมู", "hog"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/72e02e747b66b61fcbc02d3b835094035f8c3a5005a7d841a014d9f1d09145a7.png",
+      "counteredBy": [
+        { "key": "ana", "score": 3, "reason": "ทั้ง Anti-Heal ตัดการดมฮีล Take a Breather และ Sleep Dart ขัดจังหวะ Whole Hog" },
+        { "key": "mauga", "score": 3, "reason": "ยิงฟาร์มดูดเลือดกับตัวอ้วนของ Roadhog ได้ต่อเนื่องไม่มีโล่กัน" },
+        { "key": "reaper", "score": 2, "reason": "ลูกซองระยะประชิดเข้าหัวเต็ม ๆ เก็บ Roadhog ที่ไม่มีฮีลได้ไว" },
+        { "key": "orisa", "score": 2, "reason": "ใช้ Javelin ขัดจังหวะฮีลและ Fortify กันโดนเกี่ยว" }
+      ]
+    },
+    {
+      "key": "sigma",
+      "name": "Sigma",
+      "role": "Tank",
+      "aliases": ["ซิกม่า", "ซิกมา", "sig"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/cd7a4c0a0df8924afb2c9f6df864ed040f20250440c36ca2eb634ccf6a0526b0.png",
+      "counteredBy": [
+        { "key": "zarya", "score": 3, "reason": "บีมทะลุ Kinetic Grasp และเข้าประชิดกดดัน Sigma ที่เคลื่อนที่ช้าได้ดี" },
+        { "key": "symmetra", "score": 3, "reason": "ดูดชาร์จเลเซอร์จากโล่ของ Sigma และบีมทะลุท่าดูดกระสุนได้" },
+        { "key": "reinhardt", "score": 2, "reason": "เดินประชิดฟาดค้อนทะลุโล่และ Grasp ในแผนที่ระยะใกล้" },
+        { "key": "sombra", "score": 2, "reason": "Hack ตัด Kinetic Grasp และสามารถ Hack ขัดอัลติ Gravitic Flux ได้ทันที" }
+      ]
+    },
+    {
+      "key": "winston",
+      "name": "Winston",
+      "role": "Tank",
+      "aliases": ["วินสตัน", "ลิง", "winston"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/bd9c8e634d89488459dfc1aeb21b602fa5c39aa05626e41177751730edb7706f.png",
+      "counteredBy": [
+        { "key": "reaper", "score": 3, "reason": "ลูกซองละลายตัวใหญ่และโล่ Bubble ของ Winston ในระยะประชิดได้โหดที่สุด" },
+        { "key": "bastion", "score": 3, "reason": "ยิงป้อมพัง Bubble และบังคับให้ Winston กระโดดหนีแทบไม่ทัน" },
+        { "key": "dva", "score": 2, "reason": "ตามไล่ยิง Winston ที่กระโดดเข้ามาล้วงแนวหลังได้ตลอด" },
+        { "key": "brigitte", "score": 2, "reason": "Whip Shot ผลัก Winston กระเด็นกลางอากาศก่อนลงถึงตัวเพื่อน" }
+      ]
+    },
+    {
+      "key": "wrecking-ball",
+      "name": "Wrecking Ball",
+      "role": "Tank",
+      "aliases": ["แฮมมอนด์", "บอล", "หนู", "ball", "hammond"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/5c18e39ce567ee8a84078f775b9f76a2ba891de601c059a3d2b46b61ae4afb42.png",
+      "counteredBy": [
+        { "key": "sombra", "score": 3, "reason": "Hack ทำให้ลูกบอลหลุดฟอร์มทันที หยุดการกลิ้งและหนีไม่ได้" },
+        { "key": "cassidy", "score": 3, "reason": "Hinder จาก Flashbang ตัดสกิลกลิ้งชนและ Piledriver ได้อย่างเด็ดขาด" },
+        { "key": "roadhog", "score": 2, "reason": "เกี่ยวลูกบอลที่กำลังพุ่งเข้ามาแล้วดึงเข้าดงเพื่อนช่วยรุม" },
+        { "key": "ana", "score": 2, "reason": "Sleep Dart โดนตัวลูกบอลที่ขนาดใหญ่ได้ง่าย หยุดการป่วนแนวหลัง" }
+      ]
+    },
+    {
+      "key": "zarya",
+      "name": "Zarya",
+      "role": "Tank",
+      "aliases": ["ซาร์ย่า", "ซารีย่า", "zarya"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/8819ba85823136640d8eba2af6fd7b19d46b9ee8ab192a4e0655067785b18661.png",
+      "counteredBy": [
+        { "key": "reinhardt", "score": 3, "reason": "ตั้งโล่กันบีมและกะจังหวะทุบ/ฟาดใส่ Zarya หลังบาเรียหมดได้เปรียบ" },
+        { "key": "bastion", "score": 2, "reason": "รอ Zarya ใช้บาเรียครบ 2 ลูกแล้วเปิดโหมดป้อมรุมเบิร์สจนตายก่อนบาเรียรี" },
+        { "key": "pharah", "score": 2, "reason": "ยิงจากมุมสูงพ้นระยะบีม 15 เมตรของ Zarya" },
+        { "key": "widowmaker", "score": 2, "reason": "ดึงมุมยิงแนวหลังทีม Zarya ที่ไม่มีโล่ใหญ่ป้องกัน" }
+      ]
+    },
+    {
+      "key": "ashe",
+      "name": "Ashe",
+      "role": "Damage",
+      "aliases": ["แอช", "ashe"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/8dc2a024c9b7d95c7141b2ef065590dbc8d9018d12ad15f76b01923986702228.png",
+      "counteredBy": [
+        { "key": "widowmaker", "score": 3, "reason": "ระยะยิงและวันช็อตของ Widowmaker เหนือกว่า Ashe ในการดวลระยะไกล" },
+        { "key": "winston", "score": 2, "reason": "กระโดดเข้าประชิดพร้อมวาง Bubble กดดันจุดซุ่มบน High Ground" },
+        { "key": "sombra", "score": 2, "reason": "ลอบเข้าข้างหลังตอน Ashe เล็งสโคปและหนีด้วย Translocator ได้ไว" },
+        { "key": "genji", "score": 2, "reason": "ไต่กำแพงขึ้นไปกดดันจุดยืนสูงและใช้ Deflect สวนกระสุน" }
+      ]
+    },
+    {
+      "key": "bastion",
+      "name": "Bastion",
+      "role": "Damage",
+      "aliases": ["บาสเตียน", "ป้อม", "bastion"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/4d715f722c42215072b5dd0240904aaed7b5285df0b2b082d0a7f1865b5ea992.png",
+      "counteredBy": [
+        { "key": "sigma", "score": 3, "reason": "ใช้ Kinetic Grasp ดูดกระสุนป้อมปืนมาเป็นเกราะ แล้วปาหินทุ่มขัดจังหวะ" },
+        { "key": "ana", "score": 3, "reason": "Sleep Dart โดนตัวใหญ่ที่เดินช้าได้ง่ายมาก และ Anti-Heal ตัดการซ่อมเลือด" },
+        { "key": "hanzo", "score": 2, "reason": "Storm Arrows ยิงชุดเดียวเบิร์ส Bastion จากมุมกำบังได้แรงมาก" },
+        { "key": "genji", "score": 2, "reason": "Deflect สะท้อนกระสุนป้อมปืนใส่ตัว Bastion เองจนต้องหยุดยิง" }
+      ]
+    },
+    {
+      "key": "cassidy",
+      "name": "Cassidy",
+      "role": "Damage",
+      "aliases": ["แคสซิดี้", "แมคครี", "mccree", "cas"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/6cfb48b5597b657c2eafb1277dc5bef4a0736dd455c137eb1d4026b078f03923.png",
+      "counteredBy": [
+        { "key": "widowmaker", "score": 3, "reason": "ดาเมจ Cassidy ตกไวในระยะไกล เปิดโอกาสให้ Widow ยิงเก็บจากนอกระยะ" },
+        { "key": "ashe", "score": 2, "reason": "ระยะปืนสโคปและระเบิด Dynamite กดดัน Cassidy ได้จากระยะกลาง-ไกล" },
+        { "key": "dva", "score": 2, "reason": "Defense Matrix ดูดทั้งลูกโม่ Fan the Hammer และอัลติ Deadeye ได้หมด" },
+        { "key": "sigma", "score": 2, "reason": "วางโล่ปิดมุม Deadeye และใช้ Grasp กันกระสุนได้ทันที" }
+      ]
+    },
+    {
+      "key": "echo",
+      "name": "Echo",
+      "role": "Damage",
+      "aliases": ["เอคโค่", "เอคโค", "echo"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/f086bf235cc6b7f138609594218a8385c8e5f6405a39eceb0deb9afb429619fe.png",
+      "counteredBy": [
+        { "key": "cassidy", "score": 3, "reason": "Hitscan แม่น ๆ เก็บ Echo กลางอากาศได้ไวก่อนเข้ามาระยะ Focusing Beam" },
+        { "key": "soldier-76", "score": 3, "reason": "กดดัน Echo จากระยะไกลได้ต่อเนื่องและยิง Helix ปิดจังหวะ" },
+        { "key": "ashe", "score": 2, "reason": "สโคปยิงสอย Echo บนฟ้าให้ต้องถอยลงที่ต่ำตลอด" },
+        { "key": "dva", "score": 2, "reason": "บินไล่ยิงกลางอากาศและใช้ Matrix ดูด Sticky Bombs" }
+      ]
+    },
+    {
+      "key": "genji",
+      "name": "Genji",
+      "role": "Damage",
+      "aliases": ["เก็นจิ", "genji"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/4edf5ea6d58c449a2aeb619a3fda9fff36a069dfbe4da8bc5d8ec1c758ddb8dc.png",
+      "counteredBy": [
+        { "key": "moira", "score": 3, "reason": "บีมดูดเลือดของ Moira ล็อกเป้าและสะท้อนด้วย Deflect ไม่ได้" },
+        { "key": "winston", "score": 3, "reason": "ปืนไฟฟ้าช็อตทะลุ Deflect ของ Genji และกระโดดตามเก็บได้ตลอด" },
+        { "key": "zarya", "score": 2, "reason": "บีมเลเซอร์สะท้อนไม่ได้ และมีบาเรียช่วยเพื่อนที่โดน Dragonblade ฟัน" },
+        { "key": "symmetra", "score": 2, "reason": "ป้อมเลเซอร์สโลว์และบีมหลักยิงทะลุ Deflect ได้เช่นกัน" }
+      ]
+    },
+    {
+      "key": "hanzo",
+      "name": "Hanzo",
+      "role": "Damage",
+      "aliases": ["ฮันโซ", "hanzo"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/aecd8fa677f0093344fab7ccb7c37516c764df3f5ff339a5a845a030a27ba7e0.png",
+      "counteredBy": [
+        { "key": "winston", "score": 3, "reason": "กระโดดเข้าประชิดพร้อม Bubble ทำให้ Hanzo ยิงยากในระยะประชิด" },
+        { "key": "dva", "score": 3, "reason": "พุ่งไล่กดดันพร้อมใช้ Matrix ดูด Storm Arrows และ Dragonstrike ก่อนแปลงร่าง" },
+        { "key": "genji", "score": 2, "reason": "คล่องตัวสูง หลบลูกธนูได้ง่ายและ Deflect สวนกลับ" },
+        { "key": "tracer", "score": 2, "reason": "วาร์ปหลบการเล็งธนูและเบิร์สเก็บระยะประชิดได้ดี" }
+      ]
+    },
+    {
+      "key": "junkrat",
+      "name": "Junkrat",
+      "role": "Damage",
+      "aliases": ["จังก์แรท", "หนูระเบิด", "junk"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/037e3df083624e5480f8996821287479a375f62b470572a22773da0eaf9441d0.png",
+      "counteredBy": [
+        { "key": "pharah", "score": 3, "reason": "บินบนอากาศพ้นระยะลูกระเบิดของ Junkrat แทบทั้งหมด" },
+        { "key": "echo", "score": 3, "reason": "โจมตีจากฟ้าและทำลาย Rip-Tire จากมุมสูงได้ปลอดภัย" },
+        { "key": "ashe", "score": 2, "reason": "ยิงเก็บจากระยะไกลนอกจุดอับที่ Junkrat ดักไว้" },
+        { "key": "zarya", "score": 2, "reason": "ลูกระเบิดเด้ง ๆ ของ Junkrat ช่วยฟาร์มพลังงานให้ Zarya เต็ม 100% ได้ง่าย" }
+      ]
+    },
+    {
+      "key": "mei",
+      "name": "Mei",
+      "role": "Damage",
+      "aliases": ["เหม่ย", "เมย์", "mei"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/1533fcb0ee1d3f9586f84b4067c6f63eca3322c1c661f69bfb41cd9e4f4bcc11.png",
+      "counteredBy": [
+        { "key": "pharah", "score": 3, "reason": "บินหนีระยะปืนน้ำแข็งและยิงข้ามกำแพง Ice Wall ได้สบาย" },
+        { "key": "kiriko", "score": 2, "reason": "Protection Suzu ช่วยล้างเอฟเฟกต์แช่แข็งของอัลติ Blizzard ได้ทั้งทีม" },
+        { "key": "echo", "score": 2, "reason": "ยิงจากอากาศพ้นระยะแช่แข็งและข้ามกำแพงน้ำแข็ง" },
+        { "key": "hanzo", "score": 2, "reason": "ไต่กำแพงข้าม Ice Wall และดักยิงหัวทันทีที่ Mei ออกจากก้อนน้ำแข็ง" }
+      ]
+    },
+    {
+      "key": "pharah",
+      "name": "Pharah",
+      "role": "Damage",
+      "aliases": ["ฟาร่าห์", "ฟารา", "pharah"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/f8261595eca3e43e3b37cadb8161902cc416e38b7e0caa855f4b55038e562925.png",
+      "counteredBy": [
+        { "key": "soldier-76", "score": 3, "reason": "ปืน Hitscan ยิงสอย Pharah กลางอากาศได้แม่นยำและใช้ Visor เก็บได้แน่นอน" },
+        { "key": "ashe", "score": 3, "reason": "สโคปยิง 2 นัดเก็บ Pharah ได้ไวมากแม้บินอยู่ไกล" },
+        { "key": "cassidy", "score": 2, "reason": "ยิงกดดันกลางอากาศในระยะกลางได้ดีและขัดจังหวะ Barrage ง่าย" },
+        { "key": "dva", "score": 2, "reason": "บินพุ่งขึ้นไปชนพร้อม Matrix ดูดจรวดและอัลติ Barrage ได้ทั้งหมด" }
+      ]
+    },
+    {
+      "key": "reaper",
+      "name": "Reaper",
+      "role": "Damage",
+      "aliases": ["รีปเปอร์", "reaper"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/2edb9af69d987bb503cd31f7013ae693640e692b321a73d175610b305626269e.png",
+      "counteredBy": [
+        { "key": "pharah", "score": 3, "reason": "บินอยู่บนฟ้าซึ่งลูกซองของ Reaper ยิงไม่ถึงและทำดาเมจไม่ได้เลย" },
+        { "key": "echo", "score": 3, "reason": "รักษาระยะบนอากาศและปล่อย Sticky Bombs กดดันตอน Wraith Form หมด" },
+        { "key": "cassidy", "score": 2, "reason": "Flashbang หยุด Death Blossom และยิงระยะกลางได้เปรียบ" },
+        { "key": "ana", "score": 2, "reason": "Sleep Dart ขัดอัลติและ Anti-Heal ตัดการดูดเลือดของ Reaper" }
+      ]
+    },
+    {
+      "key": "sojourn",
+      "name": "Sojourn",
+      "role": "Damage",
+      "aliases": ["โซเจิร์น", "sojourn"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/a53bf7ad9d2f33aaf9199a00989f86d4ba1f67c281ba550312c7d96e70fec4ea.png",
+      "counteredBy": [
+        { "key": "dva", "score": 3, "reason": "พุ่งตามตอน Sojourn สไลด์หนีและใช้ Matrix ดูด Railgun ชาร์จได้" },
+        { "key": "widowmaker", "score": 2, "reason": "วันช็อตจากระยะไกลกว่าทำให้ Sojourn โผล่มายิงเก็บชาร์จลำบาก" },
+        { "key": "winston", "score": 2, "reason": "กระโดดกดดันพื้นที่ High Ground และกางโล่กันกระสุน Railgun" },
+        { "key": "sombra", "score": 2, "reason": "Hack ตัด Power Slide เพื่อไม่ให้ Sojourn สไลด์หนีจากไฟต์" }
+      ]
+    },
+    {
+      "key": "soldier-76",
+      "name": "Soldier: 76",
+      "role": "Damage",
+      "aliases": ["โซลเจอร์", "76", "soldier"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/20b4ef00ed05d6dba75df228241ed528df7b6c9556f04c8070bad1e2f89e0ff5.png",
+      "counteredBy": [
+        { "key": "dva", "score": 3, "reason": "บินไล่ลงจาก High Ground และใช้ Matrix ดูดกระสุนรวมถึงอัลติ Tactical Visor" },
+        { "key": "winston", "score": 2, "reason": "กระโดดปิดพื้นที่ยิงของ Soldier ด้วย Bubble" },
+        { "key": "genji", "score": 2, "reason": "Deflect สะท้อน Helix Rockets และกระสุน Visor กลับไป" },
+        { "key": "widowmaker", "score": 2, "reason": "ชนะการดวลระยะไกลด้วยดาเมจวันช็อตก่อน Soldier จะตั้ง Biotic Field" }
+      ]
+    },
+    {
+      "key": "sombra",
+      "name": "Sombra",
+      "role": "Damage",
+      "aliases": ["ซอมบรา", "ซอมบร้า", "sombra"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/bca8532688f01b071806063b9472f1c0f9fc9c7948e6b59e210006e69cec9022.png",
+      "counteredBy": [
+        { "key": "cassidy", "score": 3, "reason": "Flashbang ใส่ Sombra ทันทีที่เปิดตัวอย่างแม่นยำ ตัด Translocator หนีไม่ได้" },
+        { "key": "brigitte", "score": 3, "reason": "กางโล่กัน Hack และคอยปกป้อง Support อีกคนจน Sombra ล้วงไม่เข้า" },
+        { "key": "kiriko", "score": 2, "reason": "Suzu ล้างสถานะ Hack/Virus และวาร์ปช่วยเพื่อนได้ทันที" },
+        { "key": "winston", "score": 2, "reason": "ปืนไฟฟ้ากวาดเปิดเผยตัวล่องหนและไล่ตามเก็บได้ไว" }
+      ]
+    },
+    {
+      "key": "symmetra",
+      "name": "Symmetra",
+      "role": "Damage",
+      "aliases": ["ซิมเมทรา", "ซิมเมตรา", "sym"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/7f2024c5387c9d76d944a5db021c2774d1e9d7cbf39e9b6a35b364d38ea250ac.png",
+      "counteredBy": [
+        { "key": "pharah", "score": 3, "reason": "ยิงทำลายป้อมเลเซอร์จากบนฟ้าและอยู่นอกระยะบีมของ Symmetra" },
+        { "key": "echo", "score": 2, "reason": "บินหลบป้อมและเบิร์สเก็บตัวที่ไม่มีสกิลหนีได้ไว" },
+        { "key": "winston", "score": 2, "reason": "ปืนไฟฟ้ากวาดทำลายป้อมเลเซอร์ทั้งหมดได้ในพริบตา" },
+        { "key": "ashe", "score": 2, "reason": "ยิงเก็บจากระยะไกลก่อน Symmetra จะเดินเข้ามาชาร์จบีมได้" }
+      ]
+    },
+    {
+      "key": "torbjorn",
+      "name": "Torbjorn",
+      "role": "Damage",
+      "aliases": ["ทอร์บิยอร์น", "ทอร์บ", "torb"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/1309ab1add1cc19189a2c8bc7b1471f88efa1073e9705d2397fdb37d45707d01.png",
+      "counteredBy": [
+        { "key": "pharah", "score": 3, "reason": "ส่องทำลายป้อมปืน Turret จากมุมไกลนอกระยะเล็งป้อมได้ง่าย" },
+        { "key": "hanzo", "score": 2, "reason": "ยิงธนูจากมุมกำบังพัง Turret และเบิร์สตัว Torb ที่หัวใหญ่ได้ไว" },
+        { "key": "junkrat", "score": 2, "reason": "ปาระเบิดชิ่งกำแพงทำลายป้อมโดยไม่ต้องโผล่หน้าไปรับดาเมจ" },
+        { "key": "sigma", "score": 2, "reason": "วางโล่บังมุมยิงป้อมปืนและดูดกระสุนตอน Torb กด Overload" }
+      ]
+    },
+    {
+      "key": "tracer",
+      "name": "Tracer",
+      "role": "Damage",
+      "aliases": ["เทรเซอร์", "tracer"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/a66413200e934da19540afac965cfe3a2de40993b9049306beb9b527b0f30680.png",
+      "counteredBy": [
+        { "key": "cassidy", "score": 3, "reason": "Flashbang ล็อก Blink และ Recall ของ Tracer ได้ชะงัด เก็บได้ในนัดเดียว" },
+        { "key": "torbjorn", "score": 3, "reason": "Turret ยิงล็อกเป้าอัตโนมัติ คอยกดดันไม่ให้ Tracer เข้ามาล้วงแนวหลังฟรี" },
+        { "key": "brigitte", "score": 2, "reason": "ให้ Repair Pack เพื่อนที่โดนล้วงและตีต้อนให้ Tracer ต้องกด Recall" },
+        { "key": "illari", "score": 2, "reason": "ป้อมฮีลช่วยยื้อเลือดเพื่อนและปืนยิงสวน Tracer ได้แรง" }
+      ]
+    },
+    {
+      "key": "venture",
+      "name": "Venture",
+      "role": "Damage",
+      "aliases": ["เวนเจอร์", "มุดดิน", "venture"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/5d827257998f49d5611740821275914390402c1b027b4b8b55d3448c7c8d3076.png",
+      "counteredBy": [
+        { "key": "cassidy", "score": 3, "reason": "Hinder ตัดสกิล Drill Dash และจังหวะมุดดิน Burrow ของ Venture" },
+        { "key": "pharah", "score": 3, "reason": "บินพ้นระยะโจมตีสั้น ๆ ของ Venture และอัลติ Tectonic Shock ที่ติดพื้น" },
+        { "key": "sombra", "score": 2, "reason": "Hack ตัดคอมโบพุ่งและมุดดินทำให้ Venture หนีออกจากวงล้อมไม่ได้" },
+        { "key": "brigitte", "score": 2, "reason": "Whip Shot ผลัก Venture ออกทันทีที่โผล่จากใต้ดิน" }
+      ]
+    },
+    {
+      "key": "widowmaker",
+      "name": "Widowmaker",
+      "role": "Damage",
+      "aliases": ["วิโดว์", "สไนเปอร์", "widow"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/a714f1cb33cc91c6b5b3e89ffe7e325b99e7c89cc8e8feced594f81305147efe.png",
+      "counteredBy": [
+        { "key": "sombra", "score": 3, "reason": "ล่องหนเข้าประชิดตอน Widow ซูมสโคปและเก็บได้ไวที่สุด" },
+        { "key": "winston", "score": 3, "reason": "กระโดดเข้าใส่จุดซุ่มพร้อมกาง Bubble ปิดมุมยิง Widowmaker ทันที" },
+        { "key": "wrecking-ball", "score": 2, "reason": "กลิ้งชนไล่จาก High Ground ทำให้ Widow ไม่สามารถตั้งหลักเล็งได้" },
+        { "key": "genji", "score": 2, "reason": "ไต่กำแพงเข้าประชิดและใช้ Deflect บีบให้ Widow ยิงไม่ได้" }
+      ]
+    },
+    {
+      "key": "ana",
+      "name": "Ana",
+      "role": "Support",
+      "aliases": ["แอนนา", "อนา", "ana"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/3429c394716364bbef802180e9763d04812757c205e1b4568bc321772096ed86.png",
+      "counteredBy": [
+        { "key": "kiriko", "score": 3, "reason": "Protection Suzu ล้างผล Anti-Heal และ Sleep Dart ของ Ana ได้หมดจด" },
+        { "key": "dva", "score": 3, "reason": "Defense Matrix ดูดได้ทั้ง Biotic Grenade, Sleep Dart และกระสุนฮีล/ยิง" },
+        { "key": "winston", "score": 2, "reason": "Bubble กั้นไม่ให้ Ana ฮีลหรือปาขวดใส่เพื่อนในแนวหน้า" },
+        { "key": "sombra", "score": 2, "reason": "ล้วง Ana ที่ไม่มีสกิลเคลื่อนที่หนีและบังคับให้ต้องเสีย Sleep" }
+      ]
+    },
+    {
+      "key": "baptiste",
+      "name": "Baptiste",
+      "role": "Support",
+      "aliases": ["แบปติสต์", "bap"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/f979896f74ba22db2a92a85ae1260124ab0a26665957a624365e0f96e5ac5b5c.png",
+      "counteredBy": [
+        { "key": "sombra", "score": 2, "reason": "Hack ตัดสกิล Regenerative Burst และบังคับให้ต้องรีบโยนตะเกียง" },
+        { "key": "winston", "score": 2, "reason": "กระโดดกดดันบีบ Immortality Field แล้วตบตะเกียงใน Bubble" },
+        { "key": "echo", "score": 2, "reason": "บินกดดันตอน Baptiste กระโดดสูง Exo Boots และยิงพังตะเกียงไว" },
+        { "key": "dva", "score": 2, "reason": "ดูดกระสุนและลุยเข้าพัง Immortality Field พร้อมเก็บงาน" }
+      ]
+    },
+    {
+      "key": "brigitte",
+      "name": "Brigitte",
+      "role": "Support",
+      "aliases": ["บริกิตต์", "บริก", "brig"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/48392820c6976ee1cd8dde13e71df85bf15560083ee5c8658fe7c298095d619a.png",
+      "counteredBy": [
+        { "key": "pharah", "score": 3, "reason": "ยิงระเบิดจากบนอากาศข้ามโล่ Brigitte ทำให้เปิด Inspire ฮีลทีมไม่ได้" },
+        { "key": "ramattra", "score": 3, "reason": "หมัดร่าง Nemesis ต่อยทะลุโล่ของ Brigitte เข้าตรง ๆ อย่างรุนแรง" },
+        { "key": "junkrat", "score": 2, "reason": "ทำลายโล่เล็ก ๆ ของ Brigitte แตกไวและกดดันจากนอกระยะกระบอง" },
+        { "key": "bastion", "score": 2, "reason": "เบิร์สโล่และตัว Brigitte ให้เข้าใกล้แนวหน้าไม่ได้" }
+      ]
+    },
+    {
+      "key": "illari",
+      "name": "Illari",
+      "role": "Support",
+      "aliases": ["อิลลารี", "อิลารี", "illari"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/5ea986038f9d307bd4613d5e6f2c4c8e7f15f30ceeeabbdd7a06637a38f17e1f.png",
+      "counteredBy": [
+        { "key": "dva", "score": 3, "reason": "Matrix ดูดอัลติ Captive Sun ได้ทั้งลูกและบินเข้าพังเสา Healing Pylon" },
+        { "key": "kiriko", "score": 2, "reason": "Suzu ล้างดีบัฟระเบิดของ Captive Sun ก่อนระเบิดได้ทั้งทีม" },
+        { "key": "sombra", "score": 2, "reason": "แอบเข้าไปทำลายเสาฮีล Healing Pylon ของ Illari ได้ง่าย" },
+        { "key": "winston", "score": 2, "reason": "ใช้ Bubble ตัดมุมยิงปืนและช็อตเสา Pylon พังไว" }
+      ]
+    },
+    {
+      "key": "juno",
+      "name": "Juno",
+      "role": "Support",
+      "aliases": ["จูโน่", "จูโน", "juno"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/585b2d60bd3c271b6e77a9603987807368098229779717713d678b2e37d75c08.png",
+      "counteredBy": [
+        { "key": "sombra", "score": 3, "reason": "Hack ตัดสกิลลอยตัว Glide Boost และ Double Jump ทำให้ Juno เป็นเป้าช้าทันที" },
+        { "key": "cassidy", "score": 3, "reason": "Hitscan เก็บ Juno ที่ลอยนิ่ง ๆ กลางอากาศได้ไวและใช้ Hinder ล็อกสกิลบิน" },
+        { "key": "ashe", "score": 2, "reason": "สโคปยิง 2 นัดเก็บ Juno กลางอากาศได้ง่ายเพราะไม่มีสกิลฮีลตัวเองทันที" },
+        { "key": "winston", "score": 2, "reason": "ไล่จี้ Juno ที่ไม่มีสกิลฟื้นเลือดตัวเองได้ต่อเนื่อง" }
+      ]
+    },
+    {
+      "key": "kiriko",
+      "name": "Kiriko",
+      "role": "Support",
+      "aliases": ["คิริโกะ", "จิ้งจอก", "kiri"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/088aff2153bdfa426984b1d5c912f6af0ab313f0865a81be0edd114e9a2f79f9.png",
+      "counteredBy": [
+        { "key": "tracer", "score": 2, "reason": "บีบให้ Kiriko ต้องรีบใช้ Protection Suzu เพื่อเอาตัวรอดและตามไล่หลัง Swift Step" },
+        { "key": "sombra", "score": 2, "reason": "Hack ตัดจังหวะวาร์ป Swift Step และการใช้ Suzu ในเสี้ยววินาที" },
+        { "key": "winston", "score": 2, "reason": "กดดันต่อเนื่องให้ต้องวาร์ปหนีออกจากตำแหน่งซัพพอร์ต" },
+        { "key": "pharah", "score": 2, "reason": "Kiriko ปามีด Kunai โดนเป้าหมายที่บินหลบกลางอากาศได้ยาก" }
+      ]
+    },
+    {
+      "key": "lifeweaver",
+      "name": "Lifeweaver",
+      "role": "Support",
+      "aliases": ["ไลฟ์วีฟเวอร์", "ดอกบัว", "lw"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/39d4514f1b858bc228035b09d5a74ed41f8eeefc9a0d1873570b216dc043c414.png",
+      "counteredBy": [
+        { "key": "sombra", "score": 3, "reason": "Hack ตัด Life Grip ไม่ให้ดึงเพื่อนหนี และ EMP พังต้นไม้ Tree of Life ทันที" },
+        { "key": "bastion", "score": 3, "reason": "โหมดป้อมยิงทำลายต้นไม้ Tree of Life และแท่น Petal Platform พังในพริบตา" },
+        { "key": "tracer", "score": 2, "reason": "ไล่เก็บตัวใหญ่ของ Lifeweaver ได้ไวเพราะ hitbox กว้าง" },
+        { "key": "pharah", "score": 2, "reason": "บินยิงข้ามแท่น Petal Platform กดดันจากด้านบน" }
+      ]
+    },
+    {
+      "key": "lucio",
+      "name": "Lucio",
+      "role": "Support",
+      "aliases": ["ลูซิโอ้", "กบ", "lucio"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/e2ff2527610a0fbe0c9956f80925123ef3e66c213001e20d4240202b2a475215.png",
+      "counteredBy": [
+        { "key": "cassidy", "score": 3, "reason": "Flashbang หยุดการไต่กำแพงความเร็วสูงของ Lucio ได้อย่างเด็ดขาด" },
+        { "key": "sombra", "score": 3, "reason": "Hack ตัดเพลง Speed/Heal และ EMP ล้างเกราะอัลติ Sound Barrier ทิ้งทั้งทีม" },
+        { "key": "moira", "score": 2, "reason": "บีมล็อกเป้าตาม Lucio ที่กระโดดไปมาได้สบาย" },
+        { "key": "symmetra", "score": 2, "reason": "ป้อมเลเซอร์สโลว์ความเร็วการไต่กำแพงของ Lucio" }
+      ]
+    },
+    {
+      "key": "mercy",
+      "name": "Mercy",
+      "role": "Support",
+      "aliases": ["เมอร์ซี่", "นางฟ้า", "mercy"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/2508ddd39a178d5f6ae993ab43eeb3e7961e5a54a9507e6ae347381193f28943.png",
+      "counteredBy": [
+        { "key": "soldier-76", "score": 3, "reason": "Hitscan ตามยิงเก็บ Mercy ที่บินเชื่อมกับ Pharah/Echo และ Tactical Visor สอย Valkyrie" },
+        { "key": "ashe", "score": 3, "reason": "สโคปยิงสอยตอน Mercy กางปีกช้า ๆ หรือกำลังชุบเพื่อน (Resurrect)" },
+        { "key": "cassidy", "score": 2, "reason": "Flashbang ขัดจังหวะการชุบเพื่อนและยิงสอยกลางอากาศ" },
+        { "key": "sombra", "score": 2, "reason": "Hack ตัดการบิน Guardian Angel และขัดจังหวะชุบเพื่อนทันที" }
+      ]
+    },
+    {
+      "key": "moira",
+      "name": "Moira",
+      "role": "Support",
+      "aliases": ["มอยร่า", "moira"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/000beeb5606e01497897fa9210dd3b1e78e1159ebfd8afdc9e989047d7d3d08f.png",
+      "counteredBy": [
+        { "key": "dva", "score": 3, "reason": "Defense Matrix ดูดลูกบอล Biotic Orb ทั้งฮีลและดาเมจของ Moira ทิ้งได้ตลอด" },
+        { "key": "ana", "score": 2, "reason": "Biotic Grenade ตัดการฮีลตัวเองและอัลติ Coalescence ของ Moira" },
+        { "key": "sigma", "score": 2, "reason": "ปาหิน Accretion ขัดจังหวะอัลติ Coalescence ได้ทันทีและดูดลูกบอล" },
+        { "key": "sombra", "score": 2, "reason": "Hack ตัดจังหวะใช้ Fade หนีและขัดอัลติ Coalescence" }
+      ]
+    },
+    {
+      "key": "zenyatta",
+      "name": "Zenyatta",
+      "role": "Support",
+      "aliases": ["เซนยัตต้า", "เซน", "zen"],
+      "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/71cabc939c577581f66b952f9c70891db779251e8e70f29de3c7bf494edacfe4.png",
+      "counteredBy": [
+        { "key": "sombra", "score": 3, "reason": "เก็บ Zenyatta ที่ตัวบางและไม่มีสกิลหนีได้ภายใน 1 วินาที แถม EMP ล้าง Transcendence" },
+        { "key": "tracer", "score": 3, "reason": "hitbox ของ Zenyatta กลมกว้าง ยิง 1 แม็กกาซีนระยะประชิดตายทันที" },
+        { "key": "ana", "score": 2, "reason": "Biotic Grenade ปาใส่กลุ่มศัตรูทำให้ Transcendence ฮีลไม่ขึ้นเลย" },
+        { "key": "winston", "score": 2, "reason": "กระโดดทับ Zenyatta ที่เคลื่อนที่ช้าและไม่มีสกิลหนี" }
+      ]
+    },
+    {
+      "key": "dmon",
+      "name": "D.Mon",
+      "role": "Tank",
+      "aliases": ["ดีมอน", "d.mon", "dmon"],
+      "portrait": "",
+      "counteredBy": [
+        { "key": "zarya", "score": 3, "reason": "บีมเลเซอร์เจาะผ่านสกิลป้องกันด้านหน้าของหุ่น Mecha ได้โดยตรง" },
+        { "key": "ana", "score": 3, "reason": "Sleep Dart โดนตัวหุ่นขนาดใหญ่ได้ง่ายและตัดฮีลด้วย Biotic Grenade" },
+        { "key": "symmetra", "score": 2, "reason": "ชาร์จเลเซอร์ระดับสูงกับหุ่น Mecha ได้อย่างรวดเร็ว" }
+      ]
+    },
+    {
+      "key": "domina",
+      "name": "Domina",
+      "role": "Tank",
+      "aliases": ["โดมิน่า", "domina"],
+      "portrait": "",
+      "counteredBy": [
+        { "key": "ana", "score": 3, "reason": "Anti-Heal และ Sleep Dart หยุดจังหวะยืนแลกของ Domina ได้ดี" },
+        { "key": "pharah", "score": 2, "reason": "โจมตีจากบนอากาศพ้นระยะควบคุมพื้นที่ด้านล่าง" },
+        { "key": "zenyatta", "score": 2, "reason": "Discord Orb ช่วยเบิร์สดาเมจเจาะเกราะ Tank ได้เร็วขึ้น" }
+      ]
+    },
+    {
+      "key": "freja",
+      "name": "Freja",
+      "role": "Damage",
+      "aliases": ["เฟรย่า", "freja"],
+      "portrait": "",
+      "counteredBy": [
+        { "key": "dva", "score": 3, "reason": "บินไล่ประชิดและใช้ Defense Matrix ดูดลูกศรหน้าไม้ระเบิดของ Freja" },
+        { "key": "soldier-76", "score": 3, "reason": "Hitscan ยิงกดดันจังหวะ Freja กระโดดขึ้นกลางอากาศได้แม่นยำ" },
+        { "key": "winston", "score": 2, "reason": "กระโดดกดดันพื้นที่ซุ่มยิงพร้อมกาง Bubble กันโปรเจกไทล์" }
+      ]
+    },
+    {
+      "key": "anran",
+      "name": "Anran",
+      "role": "Damage",
+      "aliases": ["อันรัน", "anran"],
+      "portrait": "",
+      "counteredBy": [
+        { "key": "cassidy", "score": 3, "reason": "Hinder ตัดความคล่องตัวและยิงสวนในระยะกลางได้แม่นยำ" },
+        { "key": "dva", "score": 2, "reason": "Matrix ดูดดาเมจจังหวะบุกและตามไล่เก็บได้ไว" },
+        { "key": "brigitte", "score": 2, "reason": "กางโล่กันดาเมจและผลักออกด้วย Whip Shot เมื่อเข้าใกล้แนวหลัง" }
+      ]
+    },
+    {
+      "key": "emre",
+      "name": "Emre",
+      "role": "Damage",
+      "aliases": ["เอ็มเร", "emre"],
+      "portrait": "",
+      "counteredBy": [
+        { "key": "dva", "score": 3, "reason": "Defense Matrix ดูดกระสุนและไล่ลงจากจุดซุ่มยิง High Ground" },
+        { "key": "widowmaker", "score": 2, "reason": "ชนะการดวลระยะไกลหากตั้งมุมยิงก่อน" },
+        { "key": "winston", "score": 2, "reason": "กระโดดปิดมุมยิงด้วย Bubble กดดันแนวหลัง" }
+      ]
+    },
+    {
+      "key": "hudson",
+      "name": "Hudson",
+      "role": "Damage",
+      "aliases": ["ฮัดสัน", "hudson"],
+      "portrait": "",
+      "counteredBy": [
+        { "key": "dva", "score": 3, "reason": "Defense Matrix ดูดดาเมจช่วงเบิร์สและเข้าประชิดได้ไว" },
+        { "key": "winston", "score": 2, "reason": "Bubble กันมุมยิงและบีบให้ต้องถอยจากตำแหน่ง" },
+        { "key": "sombra", "score": 2, "reason": "Hack ตัดสกิลหนีและเก็บงานจากด้านหลัง" }
+      ]
+    },
+    {
+      "key": "shion",
+      "name": "Shion",
+      "role": "Damage",
+      "aliases": ["ชิออน", "shion"],
+      "portrait": "",
+      "counteredBy": [
+        { "key": "winston", "score": 3, "reason": "ปืนไฟฟ้าไล่จี้ Shion ที่เน้นความคล่องตัวได้อย่างต่อเนื่อง" },
+        { "key": "cassidy", "score": 3, "reason": "Flashbang ล็อกการเคลื่อนที่และปิดงานไวในระยะกลาง" },
+        { "key": "moira", "score": 2, "reason": "บีมล็อกเป้ากดดันตอนเข้ามาล้วงแนวหลัง" }
+      ]
+    },
+    {
+      "key": "sierra",
+      "name": "Sierra",
+      "role": "Damage",
+      "aliases": ["เซียร์ร่า", "sierra"],
+      "portrait": "",
+      "counteredBy": [
+        { "key": "dva", "score": 3, "reason": "พุ่งไล่กดดันและดูดดาเมจระยะกลาง-ไกลได้ต่อเนื่อง" },
+        { "key": "genji", "score": 2, "reason": "คล่องตัวสูงและ Deflect สวนจังหวะยิงหนักได้" },
+        { "key": "winston", "score": 2, "reason": "กระโดดประชิดจุดยืนยิงทำให้เล่นลำบาก" }
+      ]
+    },
+    {
+      "key": "vendetta",
+      "name": "Vendetta",
+      "role": "Damage",
+      "aliases": ["เวนเดตต้า", "vendetta"],
+      "portrait": "",
+      "counteredBy": [
+        { "key": "cassidy", "score": 3, "reason": "Hinder ตัดจังหวะพุ่งเข้าประชิดและยิงสวนได้ทันที" },
+        { "key": "pharah", "score": 3, "reason": "รักษาระยะบนอากาศพ้นระยะโจมตีระยะใกล้" },
+        { "key": "brigitte", "score": 2, "reason": "กันแนวหลังและผลักออกก่อนเข้าถึง Support" }
+      ]
+    },
+    {
+      "key": "doctrine",
+      "name": "Doctrine",
+      "role": "Support",
+      "aliases": ["ด็อกทริน", "doctrine"],
+      "portrait": "",
+      "counteredBy": [
+        { "key": "sombra", "score": 3, "reason": "Hack ตัดจังหวะการใช้สกิลช่วยเหลือทีมของ Doctrine" },
+        { "key": "tracer", "score": 2, "reason": "ล้วงกดดันแนวหลังให้ต้องเสียคูลดาวน์เอาตัวรอด" },
+        { "key": "winston", "score": 2, "reason": "Bubble ตัดการสนับสนุนเพื่อนแนวหน้า" }
+      ]
+    },
+    {
+      "key": "jetpack-cat",
+      "name": "Jetpack Cat",
+      "role": "Support",
+      "aliases": ["แมวเจ็ต", "jetpack cat"],
+      "portrait": "",
+      "counteredBy": [
+        { "key": "soldier-76", "score": 3, "reason": "Hitscan ยิงสอยเป้าหมายที่บินลอยกลางอากาศได้แม่นยำ" },
+        { "key": "cassidy", "score": 3, "reason": "Hinder ตัดการบินกลางอากาศและยิงเก็บไว" },
+        { "key": "ashe", "score": 2, "reason": "สโคปยิงตอดจากระยะไกลได้ง่ายบนอากาศ" }
+      ]
+    },
+    {
+      "key": "mizuki",
+      "name": "Mizuki",
+      "role": "Support",
+      "aliases": ["มิซึกิ", "mizuki"],
+      "portrait": "",
+      "counteredBy": [
+        { "key": "winston", "score": 3, "reason": "กระโดดทับและกาง Bubble ตัดมุมฮีลในแนวหลัง" },
+        { "key": "tracer", "score": 2, "reason": "ไล่กดดันต่อเนื่องจนสนับสนุนเพื่อนไม่ได้" },
+        { "key": "ana", "score": 2, "reason": "Anti-Heal ตัดการฟื้นฟูเลือดในจังหวะปะทะ" }
+      ]
+    },
+    {
+      "key": "wuyang",
+      "name": "Wuyang",
+      "role": "Support",
+      "aliases": ["อู๋หยาง", "wuyang"],
+      "portrait": "",
+      "counteredBy": [
+        { "key": "dva", "score": 3, "reason": "Defense Matrix ดูดกระสุนและสกิลของ Wuyang ได้อย่างมีประสิทธิภาพ" },
+        { "key": "sombra", "score": 2, "reason": "Hack ตัดจังหวะการฮีลและป้องกันตัว" },
+        { "key": "tracer", "score": 2, "reason": "เข้าประชิดเร็ว บีบให้เสียสกิลเอาตัวรอด" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Overwatch Counter-Pick &amp; Patch Tracker | เช็กตัวแก้ทางแพตช์ล่าสุด (SEA Meta)</title>
+    <meta
+      name="description"
+      content="แอปเช็กตัวแก้ทาง Overwatch 2 (SEA Meta) พร้อมระบบซิงค์แพตช์โน้ตแบบเรียลไทม์ภาษาไทย"
+    />
+    <meta property="og:title" content="Overwatch Counter-Pick &amp; Patch Tracker" />
+    <meta
+      property="og:description"
+      content="เช็กตัวแก้ทางแพตช์ล่าสุด (SEA Meta) พร้อมข้อมูลแพตช์โน้ตล่าสุดแบบเรียลไทม์"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="OW2 Meta" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFFFFF'/%3E%3Cpath d='M13.5 18.5A23 23 0 0 1 50.5 18.5' fill='none' stroke='%23F99E1A' stroke-width='6.5' stroke-linecap='round'/%3E%3Cpath d='M10.5 25.5A23 23 0 0 0 28.5 54.6L28.5 34.5L19.5 24.5' fill='none' stroke='%231E293B' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M53.5 25.5A23 23 0 0 1 35.5 54.6L35.5 34.5L44.5 24.5' fill='none' stroke='%231E293B' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        try {
+          var size = 512;
+          var canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          // White rounded square background
+          var radius = 112;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.moveTo(radius, 0);
+          ctx.lineTo(size - radius, 0);
+          ctx.quadraticCurveTo(size, 0, size, radius);
+          ctx.lineTo(size, size - radius);
+          ctx.quadraticCurveTo(size, size, size - radius, size);
+          ctx.lineTo(radius, size);
+          ctx.quadraticCurveTo(0, size, 0, size - radius);
+          ctx.lineTo(0, radius);
+          ctx.quadraticCurveTo(0, 0, radius, 0);
+          ctx.closePath();
+          ctx.fill();
+
+          var cx = size / 2;
+          var cy = size / 2;
+          var r = 166;
+          ctx.lineWidth = 44;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          // Orange top arc (#F99E1A)
+          ctx.strokeStyle = '#F99E1A';
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
+
+          // Dark slate left tactical segment (#1E293B)
+          ctx.strokeStyle = '#1E293B';
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, Math.PI * 0.57, Math.PI * 1.04);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(cx - 28, cy + 160);
+          ctx.lineTo(cx - 28, cy + 12);
+          ctx.lineTo(cx - 96, cy - 62);
+          ctx.stroke();
+
+          // Dark slate right tactical segment (#1E293B)
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, Math.PI * -0.04, Math.PI * 0.43);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(cx + 28, cy + 160);
+          ctx.lineTo(cx + 28, cy + 12);
+          ctx.lineTo(cx + 96, cy - 62);
+          ctx.stroke();
+
+          var pngUrl = canvas.toDataURL('image/png');
+
+          var appleIcon = document.createElement('link');
+          appleIcon.rel = 'apple-touch-icon';
+          appleIcon.sizes = '180x180';
+          appleIcon.href = pngUrl;
+          document.head.appendChild(appleIcon);
+
+          var pwaIcon = document.createElement('link');
+          pwaIcon.rel = 'icon';
+          pwaIcon.type = 'image/png';
+          pwaIcon.sizes = '192x192';
+          pwaIcon.href = pngUrl;
+          document.head.appendChild(pwaIcon);
+
+          var manifest = {
+            name: 'OW2 Meta',
+            short_name: 'OW2 Meta',
+            display: 'standalone',
+            background_color: '#FFFFFF',
+            theme_color: '#FFFFFF',
+            start_url: '/',
+            icons: [
+              {
+                src: pngUrl,
+                sizes: '512x512',
+                type: 'image/png',
+                purpose: 'any maskable',
+              },
+            ],
+          };
+          var blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          var manifestUrl = URL.createObjectURL(blob);
+          var manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          manifestLink.href = manifestUrl;
+          document.head.appendChild(manifestLink);
+        } catch (e) {
+          // Safe silent fallback if canvas is restricted
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F8FAFC] text-[#1E293B] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
