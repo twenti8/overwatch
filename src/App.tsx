@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Loader2, Settings2, X } from 'lucide-react';
+import { ArrowDown, Loader2, Settings2, X } from 'lucide-react';
 import type {
   AdminSettings,
   Hero,
@@ -42,6 +42,7 @@ const FALLBACK_PATCH: PatchData = {
 };
 
 const ROLE_FILTERS: RoleFilter[] = ['ทั้งหมด', 'Tank', 'Damage', 'Support'];
+const MAX_SELECTED_HEROES = 6;
 
 function formatClientThaiTimestamp(date: Date): string {
   const datePart = new Intl.DateTimeFormat('th-TH', {
@@ -109,8 +110,10 @@ export default function App() {
   const [showPatchNotes, setShowPatchNotes] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
+  const [isCounterBoxVisible, setIsCounterBoxVisible] = useState(false);
 
   const toastTimerRef = useRef<number | null>(null);
+  const counterBoxRef = useRef<HTMLElement | null>(null);
 
   const showToast = useCallback((message: string, tone: ToastState['tone'] = 'info') => {
     if (toastTimerRef.current) {
@@ -234,12 +237,35 @@ export default function App() {
     [selectedEnemyKeys, heroesWithOverrides]
   );
 
-  const toggleEnemyHero = (heroKey: string) => {
-    setSelectedEnemyKeys((prev) =>
-      prev.includes(heroKey)
-        ? prev.filter((k) => k !== heroKey)
-        : [...prev, heroKey]
+  // Track inline counter recommendation box visibility for mobile floating jump button
+  useEffect(() => {
+    const el = counterBoxRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsCounterBoxVisible(entry.isIntersecting);
+      },
+      { threshold: 0.1 }
     );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const toggleEnemyHero = (heroKey: string) => {
+    if (selectedEnemyKeys.includes(heroKey)) {
+      setSelectedEnemyKeys((prev) => prev.filter((k) => k !== heroKey));
+      return;
+    }
+    if (selectedEnemyKeys.length >= MAX_SELECTED_HEROES) {
+      showToast(
+        `เลือกฮีโร่ฝั่งตรงข้ามได้สูงสุด ${MAX_SELECTED_HEROES} ตัว (กดยกเลิกตัวที่เลือกไว้ก่อนเพื่อเปลี่ยน)`,
+        'info'
+      );
+      return;
+    }
+    setSelectedEnemyKeys((prev) => [...prev, heroKey]);
   };
 
   const handleSaveAndSync = async (nextSettings: AdminSettings) => {
@@ -269,7 +295,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] py-0 px-0 sm:py-6 sm:px-6">
-      <main className="mx-auto max-w-6xl rounded-none sm:rounded-3xl bg-white border-0 sm:border sm:border-[#E2E8F0] shadow-xs px-3 pt-3 pb-56 sm:px-8 sm:pt-8 md:pb-8">
+      <main className="mx-auto max-w-6xl rounded-none sm:rounded-3xl bg-white border-0 sm:border sm:border-[#E2E8F0] shadow-xs px-3 pt-3 pb-16 sm:px-8 sm:pt-8 md:pb-8">
         {/* Centered Header Section */}
         <header className="flex flex-col items-center text-center">
           <OverwatchEmblem size={44} className="mb-1.5 sm:mb-2.5 sm:w-12 sm:h-12" />
@@ -387,16 +413,16 @@ export default function App() {
         {/* Enemy Hero Selection Grid */}
         <section aria-label="เลือกฮีโร่ฝั่งตรงข้าม" className="mt-3 sm:mt-4">
           <div className="mb-2 flex items-center justify-between text-xs text-slate-500">
-            <span>คลิกเลือกฮีโร่ฝั่งตรงข้าม (เลือกได้หลายตัว)</span>
+            <span>คลิกเลือกฮีโร่ฝั่งตรงข้าม (เลือกได้สูงสุด {MAX_SELECTED_HEROES} ตัว)</span>
             <span className="tabular-nums">แสดง {visibleHeroes.length} ตัว</span>
           </div>
 
           {isLoadingHeroes ? (
-            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-7 md:gap-3">
-              {Array.from({ length: 12 }).map((_, i) => (
+            <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-5 md:grid-cols-7 md:gap-3">
+              {Array.from({ length: 16 }).map((_, i) => (
                 <div
                   key={i}
-                  className="aspect-[4/5] sm:h-28 rounded-xl sm:rounded-2xl bg-slate-100 animate-pulse border border-slate-200"
+                  className="h-24 sm:h-28 rounded-xl sm:rounded-2xl bg-slate-100 animate-pulse border border-slate-200"
                 />
               ))}
             </div>
@@ -417,25 +443,29 @@ export default function App() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-7 md:gap-3">
+            <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-5 md:grid-cols-7 md:gap-3">
               {visibleHeroes.map((hero) => {
                 const isSelected = selectedEnemyKeys.includes(hero.key);
+                const isLimitReached = selectedEnemyKeys.length >= MAX_SELECTED_HEROES;
+                const isDimmed = !isSelected && isLimitReached;
                 return (
                   <button
                     key={hero.key}
                     type="button"
                     onClick={() => toggleEnemyHero(hero.key)}
                     aria-pressed={isSelected}
-                    className={`relative group flex flex-col items-center justify-start p-1.5 pb-2 rounded-xl sm:p-3 sm:rounded-2xl transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                    className={`relative group flex flex-col items-center justify-start text-center p-1.5 rounded-xl sm:p-3 sm:rounded-2xl transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                       isSelected
-                        ? 'border-2 border-blue-600 bg-blue-50 shadow-sm'
-                        : 'bg-white border border-[#E2E8F0] shadow-xs hover:border-blue-300 hover:shadow-sm'
+                        ? 'border-2 border-blue-600 bg-blue-50/80 shadow-sm cursor-pointer'
+                        : isDimmed
+                        ? 'bg-white border border-slate-200 opacity-50 cursor-not-allowed'
+                        : 'bg-white border border-slate-200 shadow-xs hover:border-blue-300 hover:shadow-sm cursor-pointer'
                     }`}
                   >
                     {isSelected && (
                       <span
                         aria-hidden="true"
-                        className="absolute top-1 right-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-white text-[11px] font-bold shadow-xs"
+                        className="absolute top-1 right-1 z-10 flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-blue-600 text-white text-[10px] sm:text-[11px] font-bold shadow-xs"
                       >
                         ✓
                       </span>
@@ -444,13 +474,13 @@ export default function App() {
                       src={hero.portrait}
                       name={hero.name}
                       role={hero.role}
-                      className="w-full aspect-square sm:w-16 sm:h-16"
-                      roundedClass="rounded-xl"
+                      className="w-11 h-11 sm:w-16 sm:h-16"
+                      roundedClass="rounded-lg sm:rounded-xl"
                     />
-                    <span className="mt-1.5 sm:mt-2 w-full text-center text-xs font-semibold leading-tight text-[#1E293B] break-words">
+                    <span className="mt-1.5 sm:mt-2 w-full text-center text-[11px] sm:text-xs font-semibold text-slate-800 leading-tight truncate">
                       {hero.name}
                     </span>
-                    <span className="hidden sm:block mt-0.5 text-[11px] text-slate-500">
+                    <span className="mt-0.5 text-[9px] sm:text-[11px] text-slate-400">
                       {hero.role}
                     </span>
                   </button>
@@ -460,14 +490,31 @@ export default function App() {
           )}
         </section>
 
-        {/* Bottom Counter Recommendation Box (Desktop) & Sticky Drawer (Mobile) */}
+        {/* Unified Inline Counter Recommendation Box */}
         <CounterRecommendations
+          counterBoxRef={counterBoxRef}
           selectedEnemies={selectedEnemies}
           recommendations={recommendations}
-          onToggleEnemy={toggleEnemyHero}
+          maxSelected={MAX_SELECTED_HEROES}
           onClearSelection={() => setSelectedEnemyKeys([])}
         />
       </main>
+
+      {/* Mobile Floating Jump Button (md:hidden) */}
+      {selectedEnemies.length > 0 && !isCounterBoxVisible && !isAdminOpen && (
+        <button
+          type="button"
+          onClick={() =>
+            counterBoxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }
+          className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 md:hidden bg-blue-600 hover:bg-blue-700 text-white rounded-full px-3.5 py-2.5 shadow-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-transform active:scale-95"
+        >
+          <span>
+            ดูตัวแก้ทาง ({selectedEnemies.length}/{MAX_SELECTED_HEROES})
+          </span>
+          <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      )}
 
       {/* Admin & Patch Management Modal */}
       {isAdminOpen && (
