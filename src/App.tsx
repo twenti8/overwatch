@@ -268,24 +268,24 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-3 px-2.5 sm:py-6 sm:px-6">
-      <main className="mx-auto max-w-6xl rounded-3xl bg-white border border-[#E2E8F0] shadow-xs px-3.5 pt-6 pb-44 sm:px-8 sm:pt-8 md:pb-8">
+    <div className="min-h-screen bg-[#F8FAFC] py-0 px-0 sm:py-6 sm:px-6">
+      <main className="mx-auto max-w-6xl rounded-none sm:rounded-3xl bg-white border-0 sm:border sm:border-[#E2E8F0] shadow-xs px-3 pt-3 pb-56 sm:px-8 sm:pt-8 md:pb-8">
         {/* Centered Header Section */}
         <header className="flex flex-col items-center text-center">
-          <OverwatchEmblem size={48} className="mb-2.5" />
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B] uppercase">
+          <OverwatchEmblem size={44} className="mb-1.5 sm:mb-2.5 sm:w-12 sm:h-12" />
+          <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-[#1E293B] uppercase">
             OVERWATCH
           </h1>
-          <p className="mt-1 text-sm sm:text-base font-medium text-slate-600">
+          <p className="mt-0.5 sm:mt-1 text-xs sm:text-base font-medium text-slate-600">
             เช็กตัวแก้ทางแพตช์ล่าสุด (SEA Meta)
           </p>
 
           {/* Live Patch Status Pill */}
-          <div className="mt-3.5 flex flex-col items-center gap-2 max-w-full">
-            <div className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1.5 text-xs sm:text-sm text-[#1E293B] max-w-full">
+          <div className="mt-2.5 sm:mt-3.5 flex flex-col items-center gap-1.5 sm:gap-2 max-w-full">
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl sm:rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 sm:px-3.5 text-xs sm:text-sm text-[#1E293B] max-w-full">
               {isSyncingPatch ? (
                 <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#60A5FA]" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-600" />
                   กำลังซิงค์...
                 </span>
               ) : (
@@ -303,17 +303,17 @@ export default function App() {
                 type="button"
                 onClick={() => setShowPatchNotes((prev) => !prev)}
                 aria-expanded={showPatchNotes}
-                className="font-bold text-[#3B82F6] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                className="font-bold text-blue-600 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {showPatchNotes ? 'ซ่อนแพตช์โน้ต' : 'ดูแพตช์โน้ต'}
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-x-3 gap-y-0.5 text-[11px] text-slate-500">
               <span className="tabular-nums">
                 ตรวจสอบเมื่อ {lastCheckedThai}
               </span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
               <button
                 type="button"
                 onClick={() => setIsAdminOpen(true)}
@@ -333,9 +333,9 @@ export default function App() {
           />
         )}
 
-        {/* Sticky Top Filter & Search Bar (Mobile Sticky, Static on Desktop) */}
-        <div className="sticky top-0 md:static z-20 mt-5 bg-white/95 backdrop-blur py-2 border-b border-slate-100">
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+        {/* Sticky Top Filter & Search Bar (Solid White + Safe-Area on Mobile, Static on Desktop) */}
+        <div className="sticky top-0 md:static z-20 mt-3 sm:mt-5 bg-white pt-[env(safe-area-inset-top)] pb-2.5 border-b border-slate-200 -mx-3 px-3 sm:mx-0 sm:px-0">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-2.5 pt-1.5 sm:pt-0">
             <div
               role="group"
               aria-label="กรองฮีโร่ตามบทบาท"
@@ -349,10 +349,10 @@ export default function App() {
                     type="button"
                     onClick={() => setRoleFilter(role)}
                     aria-pressed={active}
-                    className={`rounded-full px-4 py-1.5 text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'bg-[#93C5FD] border border-[#60A5FA]/70 text-white font-bold shadow-xs [text-shadow:0_1px_1px_rgba(15,23,42,0.22)]'
-                        : 'bg-[#F1F5F9] text-[#1E293B] font-medium hover:bg-slate-200/80'
+                        ? 'bg-blue-600 text-white font-bold shadow-xs'
+                        : 'bg-slate-100 text-slate-700 font-medium hover:bg-slate-200/80'
                     }`}
                   >
                     {role}
@@ -368,7 +368,7 @@ export default function App() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="🔍 ค้นหาชื่อฮีโร่..."
                 aria-label="ค้นหาชื่อฮีโร่"
-                className="w-full rounded-full border border-[#E2E8F0] bg-[#F8FAFC] pl-4 pr-8 py-1.5 text-sm text-[#1E293B] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60A5FA]"
+                className="w-full rounded-full border border-[#E2E8F0] bg-[#F8FAFC] pl-4 pr-8 py-1.5 text-sm text-[#1E293B] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               {searchQuery && (
                 <button
@@ -385,18 +385,18 @@ export default function App() {
         </div>
 
         {/* Enemy Hero Selection Grid */}
-        <section aria-label="เลือกฮีโร่ฝั่งตรงข้าม" className="mt-4">
-          <div className="mb-2.5 flex items-center justify-between text-xs text-slate-500">
+        <section aria-label="เลือกฮีโร่ฝั่งตรงข้าม" className="mt-3 sm:mt-4">
+          <div className="mb-2 flex items-center justify-between text-xs text-slate-500">
             <span>คลิกเลือกฮีโร่ฝั่งตรงข้าม (เลือกได้หลายตัว)</span>
             <span className="tabular-nums">แสดง {visibleHeroes.length} ตัว</span>
           </div>
 
           {isLoadingHeroes ? (
-            <div className="grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-7 md:gap-3">
-              {Array.from({ length: 14 }).map((_, i) => (
+            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-7 md:gap-3">
+              {Array.from({ length: 12 }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-24 sm:h-28 rounded-xl sm:rounded-2xl bg-slate-100 animate-pulse border border-slate-200"
+                  className="aspect-[4/5] sm:h-28 rounded-xl sm:rounded-2xl bg-slate-100 animate-pulse border border-slate-200"
                 />
               ))}
             </div>
@@ -411,13 +411,13 @@ export default function App() {
                   setRoleFilter('ทั้งหมด');
                   setSearchQuery('');
                 }}
-                className="mt-3 rounded-xl bg-[#93C5FD] hover:bg-[#60A5FA] px-4 py-1.5 text-xs font-bold text-white transition-colors"
+                className="mt-3 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-1.5 text-xs font-bold text-white transition-colors"
               >
                 แสดงฮีโร่ทั้งหมด
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-7 md:gap-3">
+            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-7 md:gap-3">
               {visibleHeroes.map((hero) => {
                 const isSelected = selectedEnemyKeys.includes(hero.key);
                 return (
@@ -426,20 +426,28 @@ export default function App() {
                     type="button"
                     onClick={() => toggleEnemyHero(hero.key)}
                     aria-pressed={isSelected}
-                    className={`group flex flex-col items-center justify-start bg-white p-2 rounded-xl sm:p-3 sm:rounded-2xl transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${
+                    className={`relative group flex flex-col items-center justify-start p-1.5 pb-2 rounded-xl sm:p-3 sm:rounded-2xl transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                       isSelected
-                        ? 'border-2 border-[#60A5FA] ring-4 ring-[#93C5FD]/30 shadow-md shadow-[#60A5FA]/15 -translate-y-0.5'
-                        : 'border border-[#E2E8F0] shadow-xs hover:border-[#93C5FD] hover:shadow-sm'
+                        ? 'border-2 border-blue-600 bg-blue-50 shadow-sm'
+                        : 'bg-white border border-[#E2E8F0] shadow-xs hover:border-blue-300 hover:shadow-sm'
                     }`}
                   >
+                    {isSelected && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-1 right-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-white text-[11px] font-bold shadow-xs"
+                      >
+                        ✓
+                      </span>
+                    )}
                     <HeroPortrait
                       src={hero.portrait}
                       name={hero.name}
                       role={hero.role}
-                      className="w-11 h-11 sm:w-16 sm:h-16"
-                      roundedClass="rounded-lg sm:rounded-xl"
+                      className="w-full aspect-square sm:w-16 sm:h-16"
+                      roundedClass="rounded-xl"
                     />
-                    <span className="mt-1.5 sm:mt-2 w-full text-center text-[11px] sm:text-xs font-semibold text-[#1E293B] truncate">
+                    <span className="mt-1.5 sm:mt-2 w-full text-center text-xs font-semibold leading-tight text-[#1E293B] break-words">
                       {hero.name}
                     </span>
                     <span className="hidden sm:block mt-0.5 text-[11px] text-slate-500">
@@ -456,6 +464,7 @@ export default function App() {
         <CounterRecommendations
           selectedEnemies={selectedEnemies}
           recommendations={recommendations}
+          onToggleEnemy={toggleEnemyHero}
           onClearSelection={() => setSelectedEnemyKeys([])}
         />
       </main>

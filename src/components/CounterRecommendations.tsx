@@ -6,12 +6,14 @@ import { HeroPortrait } from './HeroPortrait';
 interface CounterRecommendationsProps {
   selectedEnemies: Hero[];
   recommendations: CounterRecommendation[];
+  onToggleEnemy: (heroKey: string) => void;
   onClearSelection: () => void;
 }
 
 export function CounterRecommendations({
   selectedEnemies,
   recommendations,
+  onToggleEnemy,
   onClearSelection,
 }: CounterRecommendationsProps) {
   const [activeCounterKey, setActiveCounterKey] = useState<string | null>(null);
@@ -54,7 +56,7 @@ export function CounterRecommendations({
               <button
                 type="button"
                 onClick={onClearSelection}
-                className="rounded-lg bg-white border border-[#E2E8F0] px-2.5 py-1 font-semibold text-slate-600 hover:text-rose-600 hover:border-rose-200 transition-colors"
+                className="rounded-lg bg-white border border-[#E2E8F0] px-2.5 py-1 font-semibold text-slate-600 hover:text-rose-600 hover:border-rose-200 transition-colors cursor-pointer"
               >
                 ล้างที่เลือก
               </button>
@@ -81,10 +83,10 @@ export function CounterRecommendations({
                     type="button"
                     onClick={() => toggleCounterDetail(rec.hero.key)}
                     aria-expanded={isInspected}
-                    className={`inline-flex items-center gap-2 rounded-full pl-1.5 pr-3.5 py-1.5 text-sm font-bold text-white border transition-all duration-150 cursor-pointer [text-shadow:0_1px_1px_rgba(15,23,42,0.22)] ${
+                    className={`inline-flex items-center gap-2 rounded-full pl-1.5 pr-3.5 py-1.5 text-sm font-bold border transition-all duration-150 cursor-pointer ${
                       isInspected
-                        ? 'bg-[#60A5FA] border-[#3B82F6] ring-2 ring-[#3B82F6]/30 shadow-sm'
-                        : 'bg-[#93C5FD] border-[#60A5FA]/70 hover:bg-[#60A5FA]'
+                        ? 'bg-blue-600 border-blue-700 text-white shadow-sm'
+                        : 'bg-blue-100 border-blue-200 text-blue-900 hover:bg-blue-200'
                     }`}
                   >
                     <HeroPortrait
@@ -96,7 +98,13 @@ export function CounterRecommendations({
                     />
                     <span className="whitespace-nowrap">{rec.hero.name}</span>
                     {selectedEnemies.length > 1 && rec.enemiesCounteredCount > 1 && (
-                      <span className="rounded-full bg-white/25 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums">
+                      <span
+                        className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${
+                          isInspected
+                            ? 'bg-white/20 text-white'
+                            : 'bg-blue-200/80 text-blue-900'
+                        }`}
+                      >
                         แก้ {rec.enemiesCounteredCount} ตัว
                       </span>
                     )}
@@ -130,7 +138,7 @@ export function CounterRecommendations({
                     type="button"
                     onClick={() => setActiveCounterKey(null)}
                     aria-label="ปิดคำอธิบายตัวแก้ทาง"
-                    className="p-1 text-slate-400 hover:text-slate-600 rounded-lg"
+                    className="p-1 text-slate-400 hover:text-slate-600 rounded-lg cursor-pointer"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -148,7 +156,7 @@ export function CounterRecommendations({
               </div>
             ) : (
               <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-slate-500">
-                <Info className="h-3.5 w-3.5 text-[#60A5FA]" />
+                <Info className="h-3.5 w-3.5 text-blue-600" />
                 คลิกที่ชื่อฮีโร่แก้ทางด้านบนเพื่อดูเหตุผลและวิธีเล่นแก้ทาง
               </p>
             )}
@@ -160,34 +168,43 @@ export function CounterRecommendations({
       {selectedEnemies.length > 0 && (
         <aside
           aria-label="สรุปตัวแก้ทางบนมือถือ"
-          className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg p-3"
+          className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-lg px-3 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
         >
-          {/* Selected enemy thumbnails + clear button */}
+          {/* Selected enemy thumbnails (tap to deselect individually) + clear button */}
           <div className="flex items-center justify-between gap-2 mb-2">
-            <div className="flex items-center gap-1.5 overflow-x-auto min-w-0">
-              <span className="text-[11px] font-semibold text-slate-500 whitespace-nowrap shrink-0">
+            <div className="flex items-center gap-2 overflow-x-auto py-0.5 min-w-0">
+              <span className="text-[11px] font-semibold text-slate-600 whitespace-nowrap shrink-0">
                 ศัตรู ({selectedEnemies.length}):
               </span>
               {selectedEnemies.map((enemy) => (
-                <div
+                <button
                   key={enemy.key}
-                  className="shrink-0 rounded-full border border-[#60A5FA] p-0.5 bg-white"
-                  title={enemy.name}
+                  type="button"
+                  onClick={() => onToggleEnemy(enemy.key)}
+                  aria-label={`นำ ${enemy.name} ออก`}
+                  title={`แตะเพื่อนำ ${enemy.name} ออก`}
+                  className="relative shrink-0 rounded-full border-2 border-blue-600 p-0.5 bg-blue-50 cursor-pointer"
                 >
                   <HeroPortrait
                     src={enemy.portrait}
                     name={enemy.name}
                     role={enemy.role}
-                    className="w-6 h-6"
+                    className="w-7 h-7"
                     roundedClass="rounded-full"
                   />
-                </div>
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-slate-800 text-white text-[10px] font-bold leading-none shadow-xs"
+                  >
+                    ×
+                  </span>
+                </button>
               ))}
             </div>
             <button
               type="button"
               onClick={onClearSelection}
-              className="shrink-0 rounded-lg bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 whitespace-nowrap"
+              className="shrink-0 rounded-lg bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 whitespace-nowrap cursor-pointer"
             >
               ล้างที่เลือก
             </button>
@@ -198,7 +215,7 @@ export function CounterRecommendations({
           </p>
 
           {activeRecommendation && (
-            <div className="mb-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-2.5 text-xs">
+            <div className="mb-2 rounded-xl bg-[#F8FAFC] border border-slate-200 p-2.5 text-xs">
               <div className="flex items-center justify-between gap-2 mb-1">
                 <span className="font-bold text-[#1E293B]">
                   {activeRecommendation.hero.name} ({activeRecommendation.hero.role})
@@ -207,7 +224,7 @@ export function CounterRecommendations({
                   type="button"
                   onClick={() => setActiveCounterKey(null)}
                   aria-label="ซ่อนคำอธิบาย"
-                  className="p-0.5 text-slate-400 hover:text-slate-700"
+                  className="p-0.5 text-slate-400 hover:text-slate-700 cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -227,25 +244,26 @@ export function CounterRecommendations({
               ยังไม่มีข้อมูลตัวแก้ทางสำหรับตัวละครที่เลือก
             </p>
           ) : (
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-              {recommendations.map((rec) => {
+            <div className="flex flex-wrap gap-2 pt-0.5">
+              {recommendations.slice(0, 6).map((rec) => {
                 const isInspected = activeCounterKey === rec.hero.key;
                 return (
                   <button
                     key={rec.hero.key}
                     type="button"
                     onClick={() => toggleCounterDetail(rec.hero.key)}
-                    className={`inline-flex items-center gap-1.5 rounded-full pl-1 pr-2.5 py-1 text-xs font-bold text-white border shrink-0 transition-colors [text-shadow:0_1px_1px_rgba(15,23,42,0.22)] ${
+                    aria-expanded={isInspected}
+                    className={`inline-flex items-center gap-1.5 rounded-full pl-1 pr-3 py-1 text-xs font-bold border transition-colors cursor-pointer ${
                       isInspected
-                        ? 'bg-[#60A5FA] border-[#3B82F6] ring-2 ring-[#3B82F6]/30'
-                        : 'bg-[#93C5FD] border-[#60A5FA]/70'
+                        ? 'bg-blue-600 border-blue-700 text-white shadow-xs'
+                        : 'bg-blue-100 border-blue-200 text-blue-900'
                     }`}
                   >
                     <HeroPortrait
                       src={rec.hero.portrait}
                       name={rec.hero.name}
                       role={rec.hero.role}
-                      className="w-6 h-6"
+                      className="w-[26px] h-[26px]"
                       roundedClass="rounded-full"
                     />
                     <span className="whitespace-nowrap">{rec.hero.name}</span>
